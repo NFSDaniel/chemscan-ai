@@ -1,0 +1,56 @@
+C12H22O11
+Property Name	Property Value	Reference
+Molecular Weight	
+342.30 g/mol
+Computed by PubChem 2.2 (PubChem release 2025.09.15)
+XLogP3	
+-3.7
+Computed by XLogP3 3.0 (PubChem release 2025.09.15)
+Hydrogen Bond Donor Count	
+8
+Computed by Cactvs 3.4.8.24 (PubChem release 2025.09.15)
+Hydrogen Bond Acceptor Count	
+11
+Computed by Cactvs 3.4.8.24 (PubChem release 2025.09.15)
+Rotatable Bond Count	
+5
+Computed by Cactvs 3.4.8.24 (PubChem release 2025.09.15)
+Exact Mass	
+342.11621151 Da
+Computed by PubChem 2.2 (PubChem release 2025.09.15)
+Monoisotopic Mass	
+342.11621151 Da
+Computed by PubChem 2.2 (PubChem release 2025.09.15)
+Topological Polar Surface Area	
+190 Å²
+Computed by Cactvs 3.4.8.24 (PubChem release 2025.09.15)
+Heavy Atom Count	
+23
+Computed by PubChem
+Formal Charge	
+0
+Computed by PubChem
+Complexity	
+395
+Computed by Cactvs 3.4.8.24 (PubChem release 2025.09.15)
+Isotope Atom Count	
+0
+Computed by PubChem
+Defined Atom Stereocenter Count	
+9
+Computed by PubChem
+Undefined Atom Stereocenter Count	
+0
+Computed by PubChem
+Defined Bond Stereocenter Count	
+0
+Computed by PubChem
+Undefined Bond Stereocenter Count	
+0
+Computed by PubChem
+Covalently-Bonded Unit Count	
+1
+Computed by PubChem
+Compound Is Canonicalized	
+Yes
+Computed by PubChem (release 2025.09.15)

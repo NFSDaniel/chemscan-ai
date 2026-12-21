@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 15% 3.9%;
+    --foreground: 0 0% 100%;
+
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 153 100% 50%;
+    --primary-foreground: 240 15% 3.9%;
+
+    --secondary: 193 100% 50%;
+    --secondary-foreground: 240 15% 3.9%;
+
+    --muted: 215 16% 20%;
+    --muted-foreground: 213 16% 60%;
+
+    --accent: 193 100% 50%;
+    --accent-foreground: 240 15% 3.9%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 12%;
+    --input: 240 10% 12%;
+    --ring: 153 100% 50%;
+
+    --radius: 0.75rem;
+
+    --glass-bg: hsla(240, 10%, 8%, 0.6);
+    --glass-border: hsla(0, 0%, 100%, 0.06);
+    --glow-green: 0 0 30px hsla(153, 100%, 50%, 0.3);
+    --glow-cyan: 0 0 30px hsla(193, 100%, 50%, 0.3);
+
+    /* Feedback pulse (updated by .expert-mode) */
+    --pulse-color-1: hsla(153, 100%, 50%, 0.22);
+    --pulse-color-2: hsla(153, 100%, 50%, 0.12);
+
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow:
+      0 1px 0 0 hsla(0, 0%, 100%, 0.05) inset,
+      0 8px 32px -12px hsla(240, 30%, 2%, 0.55);
+  }
+
+  .glass-strong {
+    background: hsla(240, 10%, 10%, 0.78);
+    border: 1px solid hsla(0, 0%, 100%, 0.09);
+    backdrop-filter: blur(40px) saturate(160%);
+    -webkit-backdrop-filter: blur(40px) saturate(160%);
+    box-shadow:
+      0 1px 0 0 hsla(0, 0%, 100%, 0.07) inset,
+      0 0 0 1px hsla(0, 0%, 100%, 0.02) inset,
+      0 18px 48px -16px hsla(240, 30%, 2%, 0.7);
+  }
+
+  .label-eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70;
+  }
+
+  .tech-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "ss01";
+  }
+
+  .glow-green {
+    box-shadow: var(--glow-green);
+  }
+
+  .glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-bio-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .edge-light {
+    box-shadow: inset 0 0.5px 0 0 hsla(0, 0%, 100%, 0.1),
+      inset 0 -0.5px 0 0 hsla(0, 0%, 100%, 0.05);
+  }
+
+  /* Premium glass used across premium UI blocks (e.g. Profile Sheet) */
+  .glass-premium {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* Mobile-first button base */
+  .btn-mobile {
+    @apply min-h-[48px] w-full rounded-xl font-display font-semibold text-base transition-all active:scale-[0.97];
+  }
+}
+
+@layer utilities {
+  .pulse-glow {
+    animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* NOTE: 3D canvas sizing / z-index rules were removed.
+     The production build fails with lightningcss "Invalid empty selector" for
+     selectors like "canvas". Keeping these rules unminified caused build
+     instability. */
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px var(--pulse-color-1), 0 0 60px var(--pulse-color-2);
+    }
+
+    50% {
+      box-shadow: 0 0 40px var(--pulse-color-1), 0 0 80px var(--pulse-color-2);
+    }
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Expert Mode Global Styles */
+.expert-mode {
+  /* Cyber-Medical Premium palette */
+  /* Dark blue -> Electric cyan */
+  --primary: 217 91% 60%;
+  --secondary: 187 100% 45%;
+  --ring: 187 100% 45%;
+
+  /* Redirect glows to cyber palette */
+  --glow-green: 0 0 30px hsla(217, 91%, 60%, 0.3);
+  --glow-cyan: 0 0 30px hsla(187, 100%, 45%, 0.3);
+
+  --pulse-color-1: hsla(217, 91%, 60%, 0.25);
+  --pulse-color-2: hsla(187, 100%, 45%, 0.14);
+}
+
+.expert-mode body {
+  background-image:
+    radial-gradient(900px circle at 50% 0%, rgba(59, 130, 246, 0.08), transparent 55%),
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: auto, 30px 30px, 30px 30px;
+  background-attachment: fixed;
+}
